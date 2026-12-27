@@ -21,6 +21,16 @@ Simulador de trading de futuros perpetuos con **dinero ficticio** y **datos de m
   - Modo opcional de auto-rellenado al cerrar una vela con nueva señal (sin envío automático).
   - Parámetros ajustables: EMA rápida/lenta, período y umbrales RSI, modo «Tendencia + RSI» o «Solo cruces EMA», riesgo %, apalancamiento, TP/SL en múltiplos de ATR y tipo de orden.
 
+## Vistas
+
+| Panel principal | Análisis del bot |
+| --- | --- |
+| ![Panel principal](docs/screenshots/01-panel-principal.png) | ![Análisis del bot](docs/screenshots/02-bot-analisis.png) |
+
+| Formulario autocompletado | Posición abierta |
+| --- | --- |
+| ![Formulario autocompletado](docs/screenshots/03-formulario-autocompletado.png) | ![Posición abierta](docs/screenshots/04-posiciones.png) |
+
 ## Requisitos
 
 - **Node.js 20.6 o superior** (recomendado LTS 22+; necesario para `--env-file`) y npm.
