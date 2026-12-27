@@ -21,14 +21,30 @@ Simulador de trading de futuros perpetuos con **dinero ficticio** y **datos de m
   - Modo opcional de auto-rellenado al cerrar una vela con nueva señal (sin envío automático).
   - Parámetros ajustables: EMA rápida/lenta, período y umbrales RSI, modo «Tendencia + RSI» o «Solo cruces EMA», riesgo %, apalancamiento, TP/SL en múltiplos de ATR y tipo de orden.
 
+## Requisitos
+
+- **Node.js 20.6 o superior** (recomendado LTS 22+; necesario para `--env-file`) y npm.
+- Compatible con **Windows, Linux y macOS**.
+
 ## Arranque
 
-```bash
+**Windows (PowerShell o Símbolo del sistema):**
+
+```bat
+copy .env.example .env
 npm install
 npm run dev
 ```
 
-Abre **http://localhost:5173**. `npm run dev` levanta simultáneamente:
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Abre **http://localhost:5173**. Si `.env` no existe, crea uno a partir de `.env.example` y configura las URL del proveedor de datos antes de arrancar. `npm run dev` levanta simultáneamente:
 
 - Servidor Node/Express en `:3001`: proxy seguro a rutas públicas de datos de mercado y proxy WebSocket.
 - Vite en `:5173`: interfaz React, con `/api` y `/ws` redirigidos al servidor Node.
@@ -37,16 +53,17 @@ Para producción:
 
 ```bash
 npm run build
-npm start   # sirve dist/ y la API en http://localhost:3001
+npm start   # sirve dist/ y la API en http://localhost:3001 (funciona también en Windows)
 ```
 
 ## Proveedor de datos
 
 El origen de los datos está configurado **solo en el servidor** (`.env`) y no aparece en la interfaz ni en las peticiones del navegador. Puedes cambiarlo editando `.env` (partiendo de `.env.example`) o con variables de entorno, sin modificar el resto de la aplicación:
 
-```bash
-cp .env.example .env   # y edita MARKET_API_BASE / MARKET_WS_BASE
+```bat
+copy .env.example .env
 ```
+(En Linux/macOS: `cp .env.example .env`) y edita `MARKET_API_BASE` / `MARKET_WS_BASE` en `.env`.
 
 | Variable | Descripción |
 | --- | --- |
