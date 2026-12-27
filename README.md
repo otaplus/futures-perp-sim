@@ -98,6 +98,10 @@ El servidor solo expone rutas de lectura (información de símbolos, velas, prof
 | `src/lib/storage.js` | Persistencia en `localStorage` |
 | `src/components/` | Interfaz: cabecera, gráfica, libro, formulario, posiciones, bot |
 
+## Continuar el desarrollo
+
+Consulta [`contexto.md`](contexto.md): arquitectura, modelos de datos, decisiones de diseño, reglas del motor y del bot, trampas ya resueltas, limitaciones y mejoras pendientes. Está pensado para retomar el proyecto desde cero, en otro equipo o con otra IA.
+
 ## Aviso
 
 Herramienta educativa de simulación. Los precios son reales, pero el saldo y las ejecuciones son ficticios y no tienen efecto sobre ningún mercado ni sobre fondos reales.
