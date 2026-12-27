@@ -9,7 +9,7 @@ Simulador de trading de futuros perpetuos con **dinero ficticio** y **datos de m
 - **Mercado real en tiempo real**: selector de pares perpetuos USDT, precio Mark, funding, estadísticas 24h, libro de órdenes (clic en un precio → rellena precio límite) y operaciones recientes.
 - **Gráfica de velas en vivo** (Lightweight Charts) con intervalos `1m` a `1d`, volumen, líneas EMA del bot y marcas de entrada, liquidación, TP/SL y precio Mark.
 - **Motor de futuros simulado**:
-  - Saldo inicial de **10.000 USDT**, Cross margin, PnL no realizado, ROE y patrimonio.
+  - Saldo inicial de **10.000 USDT** (o un monto personalizado al pulsar «Reiniciar cuenta»), Cross margin, PnL no realizado, ROE y patrimonio.
   - Largo/Corto con apalancamiento configurable hasta el máximo de cada par.
   - Órdenes **Mercado**, **Límite**, **Stop Mercado** y **Take Profit Mercado**, «Solo reducción», comisiones maker/taker, Take Profit / Stop Loss adjuntos a la posición, cancelación y **liquidación** por precio Mark.
   - Posiciones, órdenes abiertas e historial persistidos en `localStorage`.

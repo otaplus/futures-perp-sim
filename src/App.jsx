@@ -16,6 +16,7 @@ import RecentTrades from './components/RecentTrades.jsx';
 import OrderForm from './components/OrderForm.jsx';
 import BotPanel from './components/BotPanel.jsx';
 import { PositionsPanel, OpenOrdersPanel, HistoryPanel, AnalysisPanel } from './components/BottomPanels.jsx';
+import ResetAccountModal from './components/ResetAccountModal.jsx';
 
 const DEFAULT_FORM = {
   side: 'BUY', type: 'MARKET', qty: '', price: '', stopPrice: '',
@@ -72,6 +73,7 @@ export default function App() {
   const [rightTab, setRightTab] = useState('order');
   const [bottomTab, setBottomTab] = useState('positions');
   const [toasts, setToasts] = useState([]);
+  const [resetOpen, setResetOpen] = useState(false);
 
   const accountRef = useRef(account);
   const marketRef = useRef(market);
@@ -395,12 +397,12 @@ export default function App() {
     pushToast({ type: 'success', title: `Posición cerrada · ${sym}`, body: `PnL: ${fmtUsdt(res.event?.pnl || 0)}` });
   };
 
-  const handleReset = () => {
-    if (!window.confirm('¿Reiniciar la cuenta simulada? Se borrarán saldo, posiciones e historial.')) return;
-    const fresh = resetAccount();
+  const handleReset = (amount) => {
+    const fresh = resetAccount(amount);
     updateAccountState(fresh);
     setFormError('');
-    pushToast({ type: 'success', title: 'Cuenta reiniciada', body: 'Saldo simulado restablecido a 10.000 USDT' });
+    setResetOpen(false);
+    pushToast({ type: 'success', title: 'Cuenta reiniciada', body: `Saldo simulado restablecido a ${fmtUsdt(amount)}` });
   };
 
   const position = account.positions[symbol] || null;
@@ -412,7 +414,7 @@ export default function App() {
       <TopBar
         exchangeInfo={exchangeInfo} symbol={symbol} onSymbolChange={setSymbol}
         connection={connection} account={account} marks={buildMarkets(market)}
-        onReset={handleReset}
+        onReset={() => setResetOpen(true)}
       />
       <MarketStrip symbol={symbol} market={market} meta={meta} />
 
@@ -538,6 +540,8 @@ export default function App() {
         Aplicación independiente de simulación · No afiliada a ningún exchange ni proveedor de mercado ·
         Los precios son reales, el saldo y las órdenes son ficticios y nunca se envían a ningún mercado
       </footer>
+
+      {resetOpen && <ResetAccountModal onClose={() => setResetOpen(false)} onConfirm={handleReset} />}
 
       <div className="toasts">
         {toasts.map((t) => (

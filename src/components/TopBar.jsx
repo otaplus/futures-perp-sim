@@ -97,7 +97,7 @@ export default function TopBar({ exchangeInfo, symbol, onSymbolChange, connectio
           <small>Saldo disponible</small>
           <b>{fmtUsdt(account.balance)}</b>
         </div>
-        <button className="btn btn-sm" onClick={onReset} title="Restablecer saldo a 10.000 USDT y borrar operaciones">
+        <button className="btn btn-sm" onClick={onReset} title="Reiniciar saldo (predeterminado o personalizado) y borrar operaciones">
           Reiniciar cuenta
         </button>
       </div>

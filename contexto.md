@@ -94,7 +94,8 @@ Flujo en el cliente (`src/App.jsx`):
 | `src/lib/bot.js` | `DEFAULT_BOT_CONFIG` y `analyzeMarket(candles, config, context)` → `{ signal, draft, reason, metrics, notes }` (sin efectos) |
 | `src/lib/storage.js` | Persistencia `localStorage` con claves `perp_sim_*` y migración desde `bfx_sim_*` |
 | `src/lib/format.js` | Formateo de precios/cantidades/USDT/porcentajes y `roundToStep` / `stepDecimals` |
-| `src/components/TopBar.jsx` | Marca neutra, buscador de pares, estado de conexión, patrimonio, reinicio de cuenta |
+| `src/components/TopBar.jsx` | Marca neutra, buscador de pares, estado de conexión, patrimonio, botón de reinicio |
+| `src/components/ResetAccountModal.jsx` | Diálogo de reinicio: monto predeterminado de 10.000 USDT o monto personalizado con validación y presets |
 | `src/components/MarketStrip.jsx` | Precio Mark, cambio 24h, máximos/mínimos, volumen, funding |
 | `src/components/ChartPanel.jsx` | Lightweight Charts v5: velas, volumen, EMA rápida/lenta, price lines (entrada, liq, TP, SL, Mark), selector de intervalo |
 | `src/components/OrderBook.jsx` | Profundidad bids/asks con barras acumuladas; clic en precio → orden Límite |
@@ -162,7 +163,7 @@ Flujo en el cliente (`src/App.jsx`):
 
 ## 7. Reglas del motor (`src/lib/engine.js`)
 
-- **Constantes:** saldo inicial `10_000 USDT`, `FEE_MAKER = 0.0002`, `FEE_TAKER = 0.0005`, `MMR = 0.005` (mantenimiento simplificado).
+- **Constantes:** saldo inicial por defecto `INITIAL_BALANCE = 10_000 USDT` (el botón «Reiniciar cuenta» permite elegir entre ese monto fijo o uno personalizado, validado entre `0.01` y `1_000_000_000` USDT; `createInitialState(amount)` y `resetAccount(amount)` aceptan el monto), `FEE_MAKER = 0.0002`, `FEE_TAKER = 0.0005`, `MMR = 0.005` (mantenimiento simplificado).
 - **Modo one-way (netting):** una posición neta por símbolo. Una orden a favor promedia entrada; una contraria reduce, cierra o voltea (`flip`, salvo `reduceOnly`).
 - **Márgenes:**
   - `positionMargin = qty * entryPrice / leverage`

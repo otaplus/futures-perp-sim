@@ -1,4 +1,4 @@
-import { createInitialState } from './engine.js';
+import { createInitialState, INITIAL_BALANCE } from './engine.js';
 import { DEFAULT_BOT_CONFIG } from './bot.js';
 
 const ACCOUNT_KEY = 'perp_sim_account_v1';
@@ -42,8 +42,8 @@ export function saveAccount(state) {
   try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(state)); } catch { /* ignore */ }
 }
 
-export function resetAccount() {
-  const fresh = createInitialState();
+export function resetAccount(initialBalance = INITIAL_BALANCE) {
+  const fresh = createInitialState(initialBalance);
   saveAccount(fresh);
   return fresh;
 }

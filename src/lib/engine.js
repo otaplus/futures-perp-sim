@@ -5,10 +5,10 @@ export const FEE_MAKER = 0.0002;
 export const FEE_TAKER = 0.0005;
 export const MMR = 0.005; // maintenance margin rate simplificado
 
-export function createInitialState() {
+export function createInitialState(initialBalance = INITIAL_BALANCE) {
   return {
     version: 1,
-    balance: INITIAL_BALANCE,
+    balance: initialBalance,
     positions: {},
     openOrders: [],
     history: [],
